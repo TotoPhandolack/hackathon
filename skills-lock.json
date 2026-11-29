@@ -8,6 +8,13 @@
       "skillPath": "skills/architect/SKILL.md",
       "computedHash": "1daa4e312fd487288aad638031e3a7ca9508adfa15f5cb38f38de2914e4f04fb"
     },
+    "arcjet": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "arcjet/SKILL.md",
+      "computedHash": "0faa13ee0803257d3f1c14559881bd845b7697f5a1655d43b51b8895de930e9f"
+    },
     "audit": {
       "source": "jsmastery-pro/skills",
       "commit": "43b69e44c9ca905fe3a3418ccdf4102255e20d40",
@@ -42,6 +49,69 @@
       "sourceType": "github",
       "skillPath": "skills/document/SKILL.md",
       "computedHash": "2d4ab42a4ffe7cc64c340fefdbcaa2ce2a84110d9885c0c99b70a696024710d0"
+    },
+    "integrate-arcjet-guard-agent-framework-go": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-agent-framework-go/SKILL.md",
+      "computedHash": "9675425509cf52e18987d19ee07d4875a32002a3dccfb9bd0a1c0e965406f676"
+    },
+    "integrate-arcjet-guard-claude-agent-sdk-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-claude-agent-sdk-py/SKILL.md",
+      "computedHash": "69189cbb4cbc2ca38c6e7335e61b6f21a6427e166a4e0f148052d6687461b640"
+    },
+    "integrate-arcjet-guard-claude-managed-agents-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-claude-managed-agents-py/SKILL.md",
+      "computedHash": "71061ae5a03a836978ba2bc1289c6cf0672bc0b817bb79c439f04312e393d581"
+    },
+    "integrate-arcjet-guard-cloudflare-think": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-cloudflare-think/SKILL.md",
+      "computedHash": "ffedc77c2790f528886724ad5254f4f665b7b1e7ffae3da46affca0e6b75b402"
+    },
+    "integrate-arcjet-guard-crewai": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-crewai/SKILL.md",
+      "computedHash": "d56e6f02f0b0d099d56c9d9db080443d0a98c67499e6b4e4950d16b295c52d69"
+    },
+    "integrate-arcjet-guard-google-adk-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-google-adk-py/SKILL.md",
+      "computedHash": "8c4a834e4cb684dea9a08fd29f831e96adeee934d6aaf1a12e20fe71b81c7ed4"
+    },
+    "integrate-arcjet-guard-langchain-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-langchain-py/SKILL.md",
+      "computedHash": "60f5075a2bf5251cb565208414a39c21fadefda1e9fe4fb506f8d1bfa0c8a981"
+    },
+    "integrate-arcjet-guard-openai-agents-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-openai-agents-py/SKILL.md",
+      "computedHash": "c8d9a90a785632c4ea10eadd20f8e8d5e32df9537314deb9a3bf0789fd22f67a"
+    },
+    "integrate-arcjet-guard-strands-agents-py": {
+      "source": "arcjet/skills",
+      "commit": "d5f06e7d82eaae49a4b8a47d5620f062fe153362",
+      "sourceType": "github",
+      "skillPath": "integrate-arcjet-guard-strands-agents-py/SKILL.md",
+      "computedHash": "c372610e25455e681883b3f28891cc8a9013ce6d4c287386aa219825244e8b0e"
     },
     "scope": {
       "source": "jsmastery-pro/skills",
