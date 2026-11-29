@@ -1,18 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import arcjet, {
-  detectBot,
-  shield,
-  slidingWindow,
-  type ArcjetNode,
-} from '@arcjet/node';
+import { Inject, Injectable } from '@nestjs/common';
+import arcjet, { type ArcjetNode } from '@arcjet/node';
 import type { Request } from 'express';
+import { ARCJET_OPTIONS, type ArcjetModuleOptions } from './arcjet.options.js';
 
 @Injectable()
 export class ArcjetService {
   private readonly client: ArcjetNode<{}>;
 
-  constructor() {
-    const key = process.env.ARCJET_KEY?.trim();
+  constructor(@Inject(ARCJET_OPTIONS) options: ArcjetModuleOptions) {
+    const { isGlobal: _isGlobal, ...clientOptions } = options;
+    const key = clientOptions.key?.trim();
     if (!key?.startsWith('ajkey_')) {
       throw new Error(
         'Set ARCJET_KEY to an Arcjet actor key before starting the app',
@@ -20,17 +17,8 @@ export class ArcjetService {
     }
 
     this.client = arcjet({
+      ...clientOptions,
       key,
-      characteristics: ['ip.src'],
-      proxies: (process.env.ARCJET_TRUSTED_PROXIES ?? '')
-        .split(',')
-        .map((proxy) => proxy.trim())
-        .filter(Boolean),
-      rules: [
-        shield({ mode: 'LIVE' }),
-        detectBot({ mode: 'LIVE', allow: [] }),
-        slidingWindow({ mode: 'LIVE', interval: '1m', max: 60 }),
-      ],
     });
   }
 

@@ -59,9 +59,12 @@ $ npm run test:cov
 
 ## Arcjet protection
 
-`ArcjetModule` registers an injectable `ArcjetService` and a global Nest guard.
-Every controller route uses Shield WAF, bot detection (all detected bots are
-blocked), and a sliding-window limit of 60 requests per minute per IP. Denials
+`ArcjetModule.forRoot({...})` in `src/app.module.ts` configures the key, rules,
+IP characteristics, and trusted proxies. It registers an injectable
+`ArcjetService` and a global Nest guard. This infrastructure module is always
+global; `isGlobal: true` is optional.
+Every controller route uses Shield WAF and a fixed-window limit of 10
+requests per minute per IP. Both rules run in `LIVE` mode. Denials
 return `403`; rate limits return `429` with `Retry-After`. Arcjet error decisions
 are logged and allowed so an Arcjet outage does not take the API down.
 
@@ -69,7 +72,8 @@ The integration uses `@arcjet/node` inside Nest dependency injection because
 this project's dependencies are NestJS 12 and `@arcjet/nest` currently declares
 support for NestJS 10 and 11.
 
-Set `ARCJET_KEY` to the actor key from [Arcjet Console](https://console.arcjet.com)
+The Arcjet site for this backend is `jms-hackathon`.
+Set `ARCJET_KEY` to its actor key from [Arcjet Console](https://console.arcjet.com)
 in `.env` locally, or in your deployment's environment. Missing keys prevent
 startup. `.env.example` documents the variables; `.env` is ignored by Git.
 The `nest start` scripts load `.env`; `start:prod` requires environment variables
@@ -80,11 +84,11 @@ direct access to the app and ensure the proxy overwrites or safely appends
 forwarding headers. Do not trust client-supplied `X-Forwarded-For` values.
 Check client IP provenance in staging before relying on per-IP limits.
 
-Start with `npm start`, then open `http://localhost:3000` in a browser. A normal
-`curl http://localhost:3000` is detected as a bot and should return `403`.
+Start with `npm start`, then open `http://localhost:3000` in a browser or run
+`curl -i http://localhost:3000`. Normal requests return `200`; exceeding 10
+requests within a minute from the same IP returns `429` with `Retry-After`.
 Requests appear in the actor's Activity tab in Arcjet Console. Rules are in
-`src/lib/arcjet/arcjet.service.ts`; allow intended API clients there before
-using command-line clients or server-to-server integrations.
+`src/app.module.ts` and apply globally through `APP_GUARD`.
 
 ## Deployment
 
