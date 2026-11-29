@@ -57,6 +57,35 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## Arcjet protection
+
+`ArcjetModule` registers an injectable `ArcjetService` and a global Nest guard.
+Every controller route uses Shield WAF, bot detection (all detected bots are
+blocked), and a sliding-window limit of 60 requests per minute per IP. Denials
+return `403`; rate limits return `429` with `Retry-After`. Arcjet error decisions
+are logged and allowed so an Arcjet outage does not take the API down.
+
+The integration uses `@arcjet/node` inside Nest dependency injection because
+this project's dependencies are NestJS 12 and `@arcjet/nest` currently declares
+support for NestJS 10 and 11.
+
+Set `ARCJET_KEY` to the actor key from [Arcjet Console](https://console.arcjet.com)
+in `.env` locally, or in your deployment's environment. Missing keys prevent
+startup. `.env.example` documents the variables; `.env` is ignored by Git.
+The `nest start` scripts load `.env`; `start:prod` requires environment variables
+to be supplied by the deployment. Set `ARCJET_ENV=production` in production.
+
+Behind a reverse proxy, set `ARCJET_TRUSTED_PROXIES` to its IPs/CIDRs. Restrict
+direct access to the app and ensure the proxy overwrites or safely appends
+forwarding headers. Do not trust client-supplied `X-Forwarded-For` values.
+Check client IP provenance in staging before relying on per-IP limits.
+
+Start with `npm start`, then open `http://localhost:3000` in a browser. A normal
+`curl http://localhost:3000` is detected as a bot and should return `403`.
+Requests appear in the actor's Activity tab in Arcjet Console. Rules are in
+`src/lib/arcjet/arcjet.service.ts`; allow intended API clients there before
+using command-line clients or server-to-server integrations.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
@@ -124,4 +153,5 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
 # hackathon
